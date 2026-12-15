@@ -72,7 +72,22 @@
     
     let musiikkiSoi = false;
     let naytetaanArvottu = false;
-    let edellinenIndeksi = -1;
+    let sekoitettuPakka = [];
+    let viimeisinKuva = "";
+
+    // Funktio, joka sekoittaa kuvat kuin korttipakan
+    function sekoitaPakka() {
+      sekoitettuPakka = [...kuvapankki];
+      for (let i = sekoitettuPakka.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sekoitettuPakka[i], sekoitettuPakka[j]] = [sekoitettuPakka[j], sekoitettuPakka[i]];
+      }
+      // Estetään saman kuvan toistuminen pakan vaihtuessa
+      if (sekoitettuPakka.length > 1 && sekoitettuPakka[sekoitettuPakka.length - 1] === viimeisinKuva) {
+        [sekoitettuPakka[0], sekoitettuPakka[sekoitettuPakka.length - 1]] = 
+        [sekoitettuPakka[sekoitettuPakka.length - 1], sekoitettuPakka[0]];
+      }
+    }
 
     nappi.addEventListener("click", () => {
       // Käynnistetään taustamusiikki ensimmäisellä painalluksella
@@ -87,14 +102,16 @@
         nappi.textContent = "Juukk. töstö!";
         naytetaanArvottu = false;
       } else {
-        // Arvotaan uusi kuva niin, ettei se ole sama kuin edellisellä kerralla
-        let satunnainenIndeksi;
-        do {
-          satunnainenIndeksi = Math.floor(Math.random() * kuvapankki.length);
-        } while (kuvapankki.length > 1 && satunnainenIndeksi === edellinenIndeksi);
+        // Jos pakka on tyhjä, sekoitetaan uusi kierros
+        if (sekoitettuPakka.length === 0) {
+          sekoitaPakka();
+        }
 
-        edellinenIndeksi = satunnainenIndeksi;
-        kuvaElementti.src = kuvapankki[satunnainenIndeksi];
+        // Nostetaan päällimmäinen kuva pakasta
+        const seuraavaKuva = sekoitettuPakka.pop();
+        viimeisinKuva = seuraavaKuva;
+        
+        kuvaElementti.src = seuraavaKuva;
         nappi.textContent = "Palaa alkuun";
         naytetaanArvottu = true;
       }
