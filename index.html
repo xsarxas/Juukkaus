@@ -86,8 +86,13 @@
         nappi.textContent = "Paina tästä!";
         naytetaanArvottu = false;
       } else {
-        // Arvotaan uusi kuva kuvapankista
-        const satunnainenIndeksi = Math.floor(Math.random() * kuvapankki.length);
+        // Arvotaan uusi kuva niin, ettei se ole sama kuin edellisellä kerralla
+        let satunnainenIndeksi;
+        do {
+          satunnainenIndeksi = Math.floor(Math.random() * kuvapankki.length);
+        } while (kuvapankki.length > 1 && satunnainenIndeksi === edellinenIndeksi);
+
+        edellinenIndeksi = satunnainenIndeksi;
         kuvaElementti.src = kuvapankki[satunnainenIndeksi];
         nappi.textContent = "Palaa alkuun";
         naytetaanArvottu = true;
