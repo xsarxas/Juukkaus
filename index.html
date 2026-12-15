@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Juukkausta</title>
+  <style>
+    body {
+      background-color: #222;
+      color: white;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #peliruutu {
+      width: 500px;
+      height: 350px;
+      object-fit: cover;
+      border: 4px solid #fff;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      background-color: #ff4757;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff6b81;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lähtökuva -->
+  <img id="peliruutu" src="lahtokuva.jpg" alt="Pelikuva">
+
+  <!-- Toimintonappi -->
+  <button id="arvoNappi">Juukkaa!</button>
+
+  <!-- Taustamusiikki (loop = soi jatkuvasti) -->
+  <audio id="taustamusa" src="musiikki.mp3" loop></audio>
+
+  <script>
+    // KUVAPANKKI: Lisää tähän kaikki arvottavat kuvat
+    const kuvapankki = [
+      "kuva1.jpg",
+      "kuva2.jpg",
+      "kuva3.jpg",
+      "kuva4.jpg"
+    ];
+
+    const kuvaElementti = document.getElementById("peliruutu");
+    const nappi = document.getElementById("arvoNappi");
+    const musiikki = document.getElementById("taustamusa");
+    let musiikkiSoi = false;
+
+    nappi.addEventListener("click", () => {
+      // Käynnistetään taustamusiikki ensimmäisellä painalluksella
+      // (Selaimet estävät automaattisen äänen ennen klikkausta)
+      if (!musiikkiSoi) {
+        musiikki.play();
+        musiikkiSoi = true;
+      }
+
+      // Arvotaan satunnainen kuva listasta
+      const satunnainenIndeksi = Math.floor(Math.random() * kuvapankki.length);
+      kuvaElementti.src = kuvapankki[satunnainenIndeksi];
+    });
+  </script>
+
+</body>
+</html>
